@@ -1,5 +1,7 @@
 # Guitare dans l'air
 
+> Ce dossier contient aussi `boule_de_feu.py`, une boule de feu entre les mains : voir [Bonus : boule de feu](#bonus--boule-de-feu).
+
 Tire des cordes avec tes mains devant la webcam, puis joue-les en passant les doigts à travers.
 
 Le programme suit tes deux mains avec [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker), affiche les cordes par-dessus l'image de la caméra et synthétise le son en direct. Plus une corde est longue, plus sa note est grave.
@@ -87,7 +89,33 @@ Les constantes sont regroupées en haut de `guitare_air.py`. Les distances sont 
 | `GAMMES`, `TONIQUE` | Gammes disponibles et leur note de départ |
 | `MAX_CORDES` | Nombre de cordes. Au-delà de 6, ajoute aussi des couleurs dans `COULEURS` |
 
-## Fonctionnement
+## Bonus : boule de feu
+
+Même installation, et le même modèle de mains (téléchargé au premier lancement s'il manque) :
+
+```
+python boule_de_feu.py
+```
+
+| Geste | Effet |
+| --- | --- |
+| Rapprocher les deux mains ouvertes | Allume la boule |
+| Écarter les mains | La fait grossir |
+| Bouger vite les deux mains dans la même direction | La lance : elle explose au bord de l'image |
+| Fermer les deux poings | La fait exploser sur place |
+
+| Touche | Effet |
+| --- | --- |
+| `H` | Cacher l'aide, pour filmer |
+| `S` | Afficher ou cacher le squelette des mains |
+| `Espace` | Faire exploser la boule |
+| `Q` ou `Échap` | Quitter |
+
+L'explosion produit un flash lumineux : préviens les personnes sensibles si tu publies une vidéo.
+
+Si un geste passe mal, change `ALLUMAGE` (plus grand = s'allume plus facilement), `VITESSE_LANCER` (plus petit = se lance plus facilement) ou `POING` (plus grand = poings reconnus plus facilement) en haut du script. Si l'image rame, baisse `HAUTEUR_FEU`.
+
+## Fonctionnement de la guitare
 
 1. **Caméra** : un fil d'exécution séparé lit la webcam et ne garde que la dernière image, pour limiter le retard.
 2. **Mains** : MediaPipe repère 21 points par main, et le programme suit chaque main d'une image à l'autre.
